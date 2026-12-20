@@ -1,0 +1,13 @@
+.git
+.env*
+data
+.test-data
+.npm-cache
+node_modules
+dist
+dist-trial
+test-results
+playwright-report
+*.log
+server
+tests

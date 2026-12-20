@@ -1,0 +1,42 @@
+{
+  "name": "send-file-here",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server/index.mjs --dev",
+    "build": "tsc --noEmit && vite build",
+    "build:trial": "tsc --noEmit && vite build --mode trial",
+    "dev:trial": "vite --mode trial --host 127.0.0.1",
+    "test:trial": "playwright test --config playwright.trial.config.ts",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/server.test.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run build && npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "express": "^5.3.0",
+    "idb-keyval": "^6.3.0",
+    "multer": "^2.5.0",
+    "peerjs": "^1.5.5",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "peer": "^1.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

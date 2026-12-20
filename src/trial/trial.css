@@ -1,0 +1,20 @@
+.trial-loading { padding: 60px; text-align: center; color: var(--muted); }
+.trial-badge { font-size: 11px; color: #5e7454; background: #edf2e7; border: 1px solid #dfe6d7; border-radius: 30px; padding: 7px 12px; }
+.trial-welcome { padding: 70px 24px; max-width: 580px; margin: auto; text-align: center; min-height: calc(100dvh - 155px); }
+.trial-welcome h1 { font-size: 48px; line-height: 1.15; letter-spacing: -2px; margin: 18px 0; }
+.trial-welcome > p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 25px; }
+.trial-welcome > .button { min-width: 230px; }
+.trial-welcome-note { text-align: left; margin-top: 35px; padding: 23px; background: white; border: 1px solid var(--border); border-radius: 14px; }
+.trial-welcome-note strong { font-size: 13px; }
+.trial-welcome-note p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-top: 7px; }
+.trial-welcome > .trial-fine-print { font-size: 11px; margin: 25px 10px 0; }
+.trial-memory-note { padding: 18px 20px; display: flex; align-items: start; gap: 12px; background: #eef3e7; border: 1px solid #dce6d0; border-radius: 12px; margin-bottom: 20px; color: #526647; }
+.trial-memory-note strong { font-size: 13px; }
+.trial-memory-note p { margin-top: 5px; font-size: 12px; line-height: 1.8; max-width: 750px; }
+.trial-connection-note { padding: 15px 20px; max-width: 1080px; margin: 25px auto 0; color: #8a4932; background: #fcf1e9; border: 1px solid #efd7c8; border-radius: 8px; font-size: 12px; line-height: 1.7; }
+.trial-shop-name { margin-top: 20px; }
+.trial-link-input { font-size: 10px !important; }
+@media (max-width: 760px) {
+  .trial-welcome { padding: 45px 22px; }
+  .trial-connection-note { margin: 20px 16px 0; }
+}
