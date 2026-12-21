@@ -52,6 +52,12 @@ Windows may ask whether to allow Node.js through the firewall. Allow access on t
 
 The app works without internet once installed, as long as the customer and computer can reach each other on the local network. All fonts, icons, and QR generation are local. If an upload loses its connection, the customer sees **“Couldn’t send your files. Check your connection and try again.”** Files remain selected for retry while the page stays open. If the page itself cannot load, the browser shows its own connection error.
 
+## Viewing received files
+
+In either shop inbox, click **View** beside a file. PDFs have previous/next page controls; Word `.docx`, JPG/JPEG, PNG, WebP and plain text files open in a preview window. HEIC/HEIF previews depend on browser support. Older `.doc` files, spreadsheets, presentations and other unsupported formats can still be downloaded and opened in a compatible application. Password-protected or damaged files show a download fallback.
+
+Previews run on the shop device using locally hosted PDF.js and docx-preview libraries. Documents are not sent to an external viewing service. Word previews can differ from the original layout and fonts; download the original for final printing. Closing a preview releases its resources without deleting the received file. The online inbox still clears when the receiver tab refreshes or closes.
+
 ## Customize
 
 Copy `.env.example` to `.env` and restart the server after changes:

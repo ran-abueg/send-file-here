@@ -1,0 +1,36 @@
+.preview-button { flex-shrink: 0; gap: 6px; min-height: 44px; padding: 4px 8px; }
+.file-preview { width: min(1100px, calc(100vw - 32px)); height: min(900px, calc(100dvh - 32px)); max-width: none; max-height: none; border: 1px solid var(--border); border-radius: 18px; padding: 0; color: #23392f; background: #fff; box-shadow: 0 20px 80px #1c302333; }
+.file-preview[open] { display: flex; flex-direction: column; }
+.file-preview::backdrop { background: #1e352f88; }
+.preview-header { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.preview-header > div { flex: 1; min-width: 0; }
+.preview-header h2 { font-size: 17px; margin: 5px 0; overflow-wrap: anywhere; }
+.preview-header .icon-button { flex-shrink: 0; width: 44px; height: 44px; }
+.preview-size, .preview-footer { color: var(--muted); font-size: 12px; }
+.preview-content { flex: 1; min-height: 0; overflow: auto; background: #eef0eb; }
+.preview-footer { border-top: 1px solid var(--border); padding: 12px 22px; line-height: 1.6; }
+.preview-message { max-width: 510px; margin: 64px auto; padding: 24px; text-align: center; line-height: 1.7; }
+.preview-message svg { color: var(--green); }
+.preview-message h3 { font-size: 19px; margin: 14px 0 8px; }
+.preview-message p { color: var(--muted); }
+.image-preview { display: flex; justify-content: center; padding: 24px; min-height: 100%; box-sizing: border-box; }
+.image-preview img { object-fit: contain; max-width: 100%; max-height: 65dvh; align-self: center; }
+.text-preview { background: white; margin: 24px; padding: 24px; }
+.text-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.7; }
+.pdf-controls { position: sticky; top: 0; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 18px; background: #f7f8f5; border-bottom: 1px solid var(--border); padding: 8px; font-size: 13px; }
+.pdf-controls button { width: 44px; height: 44px; }
+.pdf-canvas { padding: 20px; }
+.pdf-canvas canvas { display: block; max-width: 100%; width: 850px; height: auto; margin: 0 auto; box-shadow: 0 2px 12px #1e352f15; }
+.preview-loading { padding: 20px; text-align: center; font-size: 13px; }
+.word-preview { height: 100%; display: flex; flex-direction: column; }
+.word-preview iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+@media (max-width: 600px) {
+  .file-preview { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-radius: 12px; }
+  .preview-header { padding: 12px; gap: 6px; flex-wrap: wrap; }
+  .preview-header > div { flex-basis: calc(100% - 56px); order: 0; }
+  .preview-header > button { order: 1; }
+  .preview-header > a { order: 2; }
+  .preview-footer { padding: 10px 12px; }
+  .pdf-canvas, .image-preview { padding: 8px; }
+  .text-preview { padding: 12px; margin: 8px; }
+}

@@ -1,4 +1,15 @@
 import { expect, test } from '@playwright/test';
+import { checkPreviews, previewFiles } from '../preview-checks';
+
+test('staff previews real PDFs, Word files, images and text with useful fallbacks', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Choose files', { exact: true }).setInputFiles(previewFiles);
+  await page.getByLabel('Your name').fill('Preview customer');
+  await page.getByRole('button', { name: 'Send to print counter' }).click();
+  await expect(page.getByRole('heading', { name: 'Your files are here.' })).toBeVisible();
+  await page.goto('/shop');
+  await checkPreviews(page);
+});
 
 const pdf = { name: 'sample.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\nCustomer print test\n%%EOF') };
 

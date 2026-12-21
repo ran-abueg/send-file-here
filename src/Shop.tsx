@@ -1,3 +1,4 @@
+import { FilePreview, ViewFileButton, type PreviewFile } from './FilePreview';
 import { useCallback, useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowSquareOut, Check, CheckCircle, Clock, DownloadSimple, Files, Tray as Inbox, Printer, QrCode, Trash, WarningCircle, WifiHigh } from '@phosphor-icons/react';
@@ -16,6 +17,7 @@ export function Shop() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
   const [deleteJob, setDeleteJob] = useState<Job | null>(null);
+  const [preview, setPreview] = useState<(PreviewFile & { jobId: string }) | null>(null);
   const [copied, setCopied] = useState(false);
   const [search, setSearch] = useState('');
   const refresh = useCallback(async () => {
@@ -68,7 +70,7 @@ export function Shop() {
         <div className="job-heading"><div><span className="job-reference">#{job.reference}</span><h2>{job.name}</h2></div><span className={`job-status ${job.status}`}>{job.status === 'received' ? <Clock size={14} /> : <CheckCircle size={14} />}{job.status === 'received' ? 'Received' : 'Completed'}</span></div>
         <div className="job-meta"><span>{new Date(job.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span><span>{job.color === 'color' ? 'Color' : 'Black & white'}</span><span>{job.paper}</span><span>{job.copies} {job.copies === 1 ? 'copy' : 'copies'}</span></div>
         {job.notes && <p className="job-note">{job.notes}</p>}
-        <div className="job-files">{job.files.map((file) => <div className="file-row" key={file.id}><span className="file-type-icon"><FileIcon name={file.name} /></span><div><strong>{file.name}</strong><span>{formatBytes(file.size)}</span></div><a className="icon-button download-button" href={`/api/admin/jobs/${job.id}/files/${file.id}`} download={file.name} aria-label={`Download ${file.name}`}><DownloadSimple size={20} /></a></div>)}</div>
+        <div className="job-files">{job.files.map((file) => <div className="file-row" key={file.id}><span className="file-type-icon"><FileIcon name={file.name} /></span><div><strong>{file.name}</strong><span>{formatBytes(file.size)}</span></div><ViewFileButton name={file.name} open={() => setPreview({ name: file.name, size: file.size, url: `/api/admin/jobs/${job.id}/files/${file.id}`, jobId: job.id })} /><a className="icon-button download-button" href={`/api/admin/jobs/${job.id}/files/${file.id}`} download={file.name} aria-label={`Download ${file.name}`}><DownloadSimple size={20} /></a></div>)}</div>
         <div className="job-actions"><button className="text-button delete-button" disabled={busy === job.id} onClick={() => setDeleteJob(job)}><Trash size={16} />Delete files</button><button className="button button-secondary button-small" disabled={busy === job.id} onClick={() => changeStatus(job)}>{job.status === 'received' ? <Check size={16} /> : <Inbox size={16} />}{job.status === 'received' ? 'Mark completed' : 'Move to new arrivals'}</button></div>
       </article>)}</div>}
     </section>
@@ -80,6 +82,7 @@ export function Shop() {
     <a className="quiet-link customer-preview" href="/" target="_blank" rel="noreferrer">Open customer page<ArrowSquareOut size={17} /></a>
     </aside></div>
     {deleteJob && <DeleteDialog job={deleteJob} busy={busy === deleteJob.id} close={() => setDeleteJob(null)} remove={() => void removeJob(deleteJob)} />}
+    {preview && data?.jobs.some((job) => job.id === preview.jobId) && <FilePreview key={preview.url} file={preview} close={() => setPreview(null)} />}
   </main>;
 }
 

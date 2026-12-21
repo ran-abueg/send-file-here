@@ -1,5 +1,32 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { checkPreviews, previewFiles } from '../preview-checks';
+import vercelConfig from '../../vercel.json' with { type: 'json' };
+
+test('previews files received directly from a separate customer browser', async ({ page: shop, browser }) => {
+  // Apply the deployed preview restrictions after the development page starts.
+  const csp = vercelConfig.headers[0].headers.find((header) => header.key === 'Content-Security-Policy')!.value
+    .replace('https://0.peerjs.com wss://0.peerjs.com', 'http://127.0.0.1:9001 ws://127.0.0.1:9001 ws://127.0.0.1:8789')
+    .replace("frame-ancestors 'none';", '');
+  await shop.goto('/shop');
+  await expect(shop.getByText('Ready to receive', { exact: true })).toBeVisible();
+  const context = await browser.newContext();
+  const customer = await context.newPage();
+  await customer.goto(await shop.getByLabel('Full customer link').inputValue());
+  await expect(customer.getByText('Connected to the counter')).toBeVisible({ timeout: 15000 });
+  await customer.getByLabel('Choose files', { exact: true }).setInputFiles(previewFiles);
+  await customer.getByLabel('Your name').fill('Preview trial');
+  await customer.getByRole('button', { name: 'Send to print counter' }).click();
+  await expect(customer.getByRole('heading', { name: 'Your files are here.' })).toBeVisible();
+  await shop.evaluate((policy) => {
+    const meta = document.createElement('meta');
+    meta.httpEquiv = 'Content-Security-Policy';
+    meta.content = policy;
+    document.head.append(meta);
+  }, csp);
+  await checkPreviews(shop);
+  await context.close();
+});
 
 test('transfers real bytes between separate browsers, then downloads and clears them', async ({ page: shop, browser }) => {
   await shop.goto('/shop');

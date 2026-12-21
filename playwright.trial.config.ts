@@ -11,7 +11,7 @@ export default defineConfig({
   webServer: [
     { command: 'node tests/peer-server.mjs', url: 'http://127.0.0.1:9001', reuseExistingServer: false },
     {
-      command: 'npm run dev:trial -- --port 8789',
+      command: 'npm run dev:trial -- --port 8789 --bypass-lock',
       url: 'http://127.0.0.1:8789',
       reuseExistingServer: false,
       env: { VITE_PEER_HOST: '127.0.0.1', VITE_PEER_PORT: '9001', VITE_PEER_SECURE: 'false' },

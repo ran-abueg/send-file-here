@@ -2,7 +2,8 @@ import { Peer, type PeerOptions } from 'peerjs';
 import { EXTENSIONS, LIMITS, extension } from '../../shared/config.mjs';
 
 export const INBOX_LIMIT = 256 * 1024 * 1024;
-export const CHUNK_SIZE = 16 * 1024;
+// Stay below PeerJS's 16,300-byte packet limit including the message envelope.
+export const CHUNK_SIZE = 12 * 1024;
 export const PEER_TIMEOUT = 25_000;
 export const COUNTER_OFFLINE = 'Couldn’t connect to the counter. Check your connection and ask the staff to keep the receiver page open, then try again.';
 

@@ -1,3 +1,4 @@
+import { FilePreview, ViewFileButton, type PreviewFile } from '../FilePreview';
 import { useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowSquareOut, Check, CheckCircle, Clock, DownloadSimple, Files, Globe, Printer, QrCode, Tray, Trash, WarningCircle } from '@phosphor-icons/react';
@@ -18,6 +19,7 @@ export function TrialShop() {
   const [filter, setFilter] = useState<'received' | 'completed' | 'all'>('received');
   const [search, setSearch] = useState('');
   const [deleting, setDeleting] = useState<TrialJob | null>(null);
+  const [preview, setPreview] = useState<(PreviewFile & { jobId: string }) | null>(null);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     let cancelled = false;
@@ -42,6 +44,7 @@ export function TrialShop() {
   return <main className="shop-layout">
     <div className="shop-heading"><div><span className="eyebrow">YOUR ONLINE TRIAL</span><h1>At the counter<span>.</span></h1><p>Keep this tab open to receive files from another device.</p></div><div className={`connection-badge ${state === 'offline' ? 'offline' : state === 'connecting' ? 'checking' : ''}`} role="status"><span className="status-dot" />{state === 'ready' ? 'Ready to receive' : state === 'connecting' ? 'Connecting receiver…' : 'Receiver is offline'}</div></div>
     <div className="trial-memory-note"><WarningCircle size={22} /><div><strong>Download files before closing this tab.</strong><p>This trial keeps received files in browser memory. Refreshing or closing this page clears the inbox. Your QR identity stays in this browser.</p></div></div>
+    {['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <div className="trial-memory-note"><Globe size={22} /><div><strong>You’re viewing a local preview.</strong><p>Use “Open customer page” to try sending from another tab on this computer. Publish the trial before scanning its QR with a phone.</p></div></div>}
     {error && <div className="error-message" role="alert"><WarningCircle size={20} /><span>{error}</span></div>}
     <div className="shop-grid"><section className="inbox-section">
       <div className="inbox-stats"><div><Tray size={21} /><strong>{pending}</strong><span>waiting to print</span></div><div><CheckCircle size={21} /><strong>{jobs.length - pending}</strong><span>completed</span></div></div>
@@ -50,7 +53,7 @@ export function TrialShop() {
         <div className="job-heading"><div><span className="job-reference">#{job.reference}</span><h2>{job.name}</h2></div><span className={`job-status ${job.status}`}>{job.status === 'received' ? <Clock size={14} /> : <CheckCircle size={14} />}{job.status === 'received' ? 'Received' : 'Completed'}</span></div>
         <div className="job-meta"><span>{new Date(job.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span><span>{job.color === 'color' ? 'Color' : 'Black & white'}</span><span>{job.paper}</span><span>{job.copies} {job.copies === 1 ? 'copy' : 'copies'}</span></div>
         {job.notes && <p className="job-note">{job.notes}</p>}
-        <div className="job-files">{job.files.map((file) => <div className="file-row" key={file.id}><span className="file-type-icon"><FileIcon name={file.name} /></span><div><strong>{file.name}</strong><span>{formatBytes(file.size)}</span></div><a className="icon-button download-button" href={file.url} download={file.name} aria-label={`Download ${file.name}`}><DownloadSimple size={20} /></a></div>)}</div>
+        <div className="job-files">{job.files.map((file) => <div className="file-row" key={file.id}><span className="file-type-icon"><FileIcon name={file.name} /></span><div><strong>{file.name}</strong><span>{formatBytes(file.size)}</span></div><ViewFileButton name={file.name} open={() => setPreview({ name: file.name, size: file.size, url: file.url, jobId: job.id })} /><a className="icon-button download-button" href={file.url} download={file.name} aria-label={`Download ${file.name}`}><DownloadSimple size={20} /></a></div>)}</div>
         <div className="job-actions"><button className="text-button delete-button" onClick={() => setDeleting(job)}><Trash size={16} />Delete files</button><button className="button button-secondary button-small" onClick={() => receiver.current?.complete(job.id)}><Check size={16} />{job.status === 'received' ? 'Mark completed' : 'Move to new arrivals'}</button></div>
       </article>)}</div>}
     </section><aside className="shop-sidebar"><section className="qr-card"><div className="sidebar-title"><QrCode size={20} /><h2>Your receiver QR</h2></div><p>Works with mobile data or another Wi-Fi network.</p>
@@ -59,5 +62,6 @@ export function TrialShop() {
       <div className="sidebar-notice"><Globe size={18} /><span>Keep one receiver tab open. Some networks need a relay, which this free trial does not include.</span></div>
     </section><section className="storage-note"><div className="sidebar-title"><Files size={18} /><h2>Files stay in this tab</h2></div><p>No cloud file storage. Downloaded copies stay on your computer until you delete them.</p><span>{formatBytes(used)} of {formatBytes(INBOX_LIMIT)} inbox memory used</span></section>{link && <a className="quiet-link customer-preview" href={link} target="_blank" rel="noreferrer">Open customer page<ArrowSquareOut size={17} /></a>}</aside></div>
     {deleting && <DeleteDialog job={deleting} busy={false} close={() => setDeleting(null)} remove={() => { receiver.current?.delete(deleting.id); setDeleting(null); }} />}
+    {preview && jobs.some((job) => job.id === preview.jobId) && <FilePreview key={preview.url} file={preview} close={() => setPreview(null)} />}
   </main>;
 }

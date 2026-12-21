@@ -25,7 +25,7 @@ if (process.argv.includes('--dev')) {
   vite = await createServer({ server: { middlewareMode: true }, appType: 'spa' });
   app.use((_req, res, next) => {
     // Vite's development-only React refresh preamble is inline.
-    res.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' ws:; object-src 'none'; frame-ancestors 'none'");
+    res.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: ws:; worker-src 'self'; frame-src 'self'; object-src 'none'; frame-ancestors 'none'");
     next();
   });
   app.use(vite.middlewares);
